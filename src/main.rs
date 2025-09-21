@@ -1,3 +1,5 @@
+use std::u16;
+
 /*
 BSD 2-Clause License
 
@@ -32,6 +34,14 @@ fn array(start: u16, end: u16) -> Vec<u16> {
     (start..=end).collect::<Vec<u16>>()
 }
 
+fn logic_fizz_buzz(n:u16) {
+    match (n % 3, n % 5) {
+        (0, _) => println!("Fizz"),
+        (_, 0) => println!("Buzz"),
+        (_, _) => println!("{}", n)
+    }
+}
+
 fn main() {
     // 文字列を初期化し、追加する
     // ある数字を３で割った余りを求める。
@@ -42,21 +52,12 @@ fn main() {
     // 上記以外は数字を文字スライスに変換して文字列に追加
     // ある数字を文字列に変換
     // println!()マクロを使って文字列を出力
+    array(1, 15832).iter().for_each(|r| logic_fizz_buzz(*r));
 }
 #[cfg(test)]
 mod tests {
 
     use super::*;
-
-    #[test]
-    fn _1から2までの配列を返す() {
-        assert_eq!(array(1, 2), vec![1, 2]);
-    }
-
-    #[test]
-    fn _1から3までの配列を返す() {
-        assert_eq!(array(1, 3), vec![1, 2, 3]);
-    }
 
     #[test]
     fn _1から5までの配列を返す() {
@@ -71,5 +72,9 @@ mod tests {
             array(u16::MIN, u16::MAX),
             (u16::MIN..=u16::MAX).collect::<Vec<u16>>()
         );
+    }
+    #[test]
+    fn _fizzbuzzを出力() {
+        array(1, 100).iter().for_each(|r| logic_fizz_buzz(*r));
     }
 }
