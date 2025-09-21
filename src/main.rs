@@ -52,7 +52,7 @@ fn main() {
     // 上記以外は数字を文字スライスに変換して文字列に追加
     // ある数字を文字列に変換
     // println!()マクロを使って文字列を出力
-    array(1, 15832).iter().for_each(|r| logic_fizz_buzz(*r));
+    //array(1, 15832).iter().for_each(|r| logic_fizz_buzz(*r));
 }
 #[cfg(test)]
 mod tests {
@@ -67,7 +67,7 @@ mod tests {
     #[test]
     fn _array関数の引数は0以上2e16以下() {
         // assert_eq!(array(-1, 5), (-1..5).collect()); は引数の値が
-        // u32なのでコンパイルエラー
+        // マイナスであり、オーバーフローしてしまうのでコンパイルエラー
         assert_eq!(
             array(u16::MIN, u16::MAX),
             (u16::MIN..=u16::MAX).collect::<Vec<u16>>()
